@@ -10,9 +10,11 @@ The repository includes the generated HTML and `docs/.nojekyll` marker.
 Open [the technical atlas](index.html) in a browser.
 Use the left navigation to select a guide.
 Select a diagram step with the pointer or use Tab and Enter to highlight its incoming and outgoing connections.
-The caption lists each connection and any conditions on it.
+The caption below the diagram lists each connection and its conditions.
+On narrow screens, the steps form a single column. The numbers stay the same across layouts.
 Use Search to find a feature, procedure, concept, or implementation symbol.
 Use Control in Depth to examine each layer's boundary, activation, decision scope, and code-path example.
+On a phone, choose a layer from the menu above the panel.
 Select a source reference to read its code excerpt.
 Use the operating trace tabs to select a campaign cycle, target pass, or resource feedback map.
 Select a node to read its behavior and source references.
@@ -43,12 +45,16 @@ Read [GitHub's publishing settings](https://docs.github.com/en/pages/getting-sta
 ## Update the atlas
 
 Update the Markdown guides when product behavior changes.
+The builder reads labeled nodes, arrows, and conditions in the guides’ Mermaid flowcharts.
+For branched diagrams, `diagramRows` in `docs/site.json` can place nodes in three columns.
+List each node ID once and use `null` for empty cells.
+The builder uses the order in the source for numbering and small screens.
 Update `docs/site.json` when capabilities, operating traces, or source locations change.
 Run these commands from the repository directory:
 
 ```sh
-python3 -m unittest discover -s scripts -p test_build_docs.py
 python3 scripts/build_docs.py
+python3 -m unittest discover -s scripts -p test_build_docs.py
 ```
 
 The builder reads the site profile and referenced Markdown chapters.

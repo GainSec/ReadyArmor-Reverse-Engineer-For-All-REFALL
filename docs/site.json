@@ -4,6 +4,48 @@
   "tagline": "Persistent research loops. Bounded work. Reviewable evidence.",
   "summary": "REFALL AB makes a research campaign persistent across worker conversations and manager sessions. Shared coverage, evidence, obligations, scoped launch decisions, and checked closeout connect bounded work to reviewable conclusions.",
   "accent": "#3662a6",
+  "diagramRows": {
+    "architecture": [
+      ["operator", "console", "backend"],
+      ["resources", "specialists", "broker"],
+      ["capture", "scheduler", "continuity"],
+      ["decisions", "state", "publication"],
+      [null, null, "closeout"]
+    ],
+    "chapter-docsarchitecture-flow-1": [
+      ["Operator", "Backend", "Authority"],
+      ["Canvas", "Scheduler", "Loop"],
+      ["Resources", "Ingest", "State"],
+      [null, "Gate", "Reports"]
+    ],
+    "chapter-readme-flow-3": [
+      ["Need", "Open", "Check"],
+      [null, "Available", "Install"],
+      ["Research", "Brief", "Provided"]
+    ],
+    "chapter-docsresearch-cycles-flow-1": [
+      ["Restore", "Fill", "Poll"],
+      [null, "Ingest", "State"],
+      ["Refresh", "Handle", "Finish"],
+      ["Save", "Continue", "Return"]
+    ],
+    "chapter-docsresearch-cycles-flow-2": [
+      ["C", "R", "V"],
+      ["S", "Q", "F"],
+      [null, null, "A"]
+    ],
+    "chapter-docsresearch-cycles-flow-3": [
+      ["Work", "Observe", "Decision"],
+      ["Retry", "Pending", "Progress"],
+      ["Review", "Next", "Gate"],
+      [null, null, "Closed"]
+    ],
+    "chapter-docsresearch-architecture-flow-1": [
+      ["Operator", "Manager", "Scheduler"],
+      ["Decisions", "Evidence", "Specialists"],
+      [null, "Publication", null]
+    ]
+  },
   "chapters": [
     {
       "path": "README.md",

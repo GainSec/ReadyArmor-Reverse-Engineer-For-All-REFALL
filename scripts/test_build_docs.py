@@ -1,3 +1,4 @@
+import html
 import unittest, tempfile, pathlib, json, subprocess, re, base64
 from html.parser import HTMLParser
 
@@ -288,6 +289,53 @@ class AtlasContract(unittest.TestCase):
                 original_files,
                 "Building the docs publication must preserve hand-authored files and assets",
             )
+
+
+    def test_published_nodes_and_links_match_their_sources(self):
+        root = BUILDER.parents[1]
+        profile = json.loads((root / "docs/site.json").read_text())
+        page = (root / "docs/index.html").read_text()
+        figures = re.findall(r'<figure class="diagram[^"]*">(.*?)</figure>', page, re.S)
+        expected = {}
+        graphs = {"architecture": profile["architecture"]}
+        graphs.update({
+            "trace-" + flow["id"]: flow["diagram"]
+            for flow in profile["flows"] if "diagram" in flow
+        })
+        for key, graph in graphs.items():
+            expected[key] = (
+                {node["id"]: node["title"] for node in graph["nodes"]},
+                [(edge["from"], edge["to"]) for edge in graph["edges"]],
+            )
+
+        # Independently read the labeled declarations and links in the actual guides.
+        # A valid arrow must never create a second node from a suffix of its source.
+        for chapter in profile["chapters"]:
+            path = chapter["path"]
+            markdown = (root / path).read_text()
+            diagrams = re.findall(r"```mermaid\n(.*?)\n```", markdown, re.S)
+            for index, block in enumerate(diagrams, 1):
+                names = {
+                    key: title.strip('"')
+                    for key, title in re.findall(r'(\w+)[\[{]([^\]}]+)[\]}]', block)
+                }
+                edges = []
+                for line in block.splitlines():
+                    if "-->" in line:
+                        source, target = re.split(r"\s*-->(?:\|[^|]+\|)?\s*", line.strip())
+                        edges.append((re.split(r"[\[{]", source)[0], re.split(r"[\[{]", target)[0]))
+                slug = path.removesuffix(".md").lower().replace("/", "")
+                expected[f"chapter-{slug}-flow-{index}"] = names, edges
+
+        self.assertEqual(len(figures), len(expected))
+        for figure in figures:
+            key = re.search(r'<marker id="arrow-([^"]+)"', figure)[1]
+            with self.subTest(diagram=key):
+                titles, edges = expected.pop(key)
+                actual = re.findall(r'data-node="([^"]+)"[^>]*>.*?class="node-title">([^<]+)', figure)
+                self.assertCountEqual([(k, html.unescape(t)) for k, t in actual], titles.items())
+                self.assertCountEqual(re.findall(r'data-from="([^"]+)" data-to="([^"]+)"', figure), edges)
+        self.assertFalse(expected)
 
 
 if __name__ == "__main__":
