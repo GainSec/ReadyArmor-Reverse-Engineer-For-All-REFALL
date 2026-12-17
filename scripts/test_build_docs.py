@@ -26,6 +26,13 @@ class AtlasContract(unittest.TestCase):
             (root / "docs/usage.md").write_text(
                 '# Usage\n\n## Configure\n\nUse `<script>alert(1)</script>` as a literal.\n\n| Setting | Value |\n| --- | --- |\n| Mode | Local |\n\n````text\n```json\n{"value": 1}\n```\n````\n'
             )
+            with (root / "docs/usage.md").open("a") as guide:
+                guide.write(
+                    "\n[Traces](index.html#walkthroughs)\n\n"
+                    "```mermaid\nflowchart LR\n"
+                    'Operator["Operator interface"] --> Backend["Backend operations"]\n'
+                    "Backend-->|save|Store-->Operator\n```\n"
+                )
             (root / "docs/retained-guide.md").write_text(
                 "# Retained guide\n\nKeep this guide beside the publication.\n"
             )
@@ -198,6 +205,15 @@ class AtlasContract(unittest.TestCase):
                 page,
             )
             self.assertIn("Configure", page)
+            self.assertIn('href="#walkthroughs">Traces</a>', page)
+            guide = page.split('id="chapter-docsusage"')[1].split("</article>")[0]
+            self.assertEqual(re.findall(r'data-node="([^"]+)"', guide), ["Operator", "Backend", "Store"])
+            self.assertEqual(
+                re.findall(r'data-from="([^"]+)" data-to="([^"]+)"', guide),
+                [("Operator", "Backend"), ("Backend", "Store"), ("Store", "Operator")],
+            )
+            self.assertIn('class="graph-edge feedback-edge"', guide)
+            self.assertIn("<title>save</title>", guide)
             self.assertIn('data-flow="trace-execution"', page)
             self.assertIn('id="inspect-trace-execution"', page)
             self.assertIn('class="graph-edge feedback-edge"', page)

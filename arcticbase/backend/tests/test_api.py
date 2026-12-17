@@ -163,22 +163,27 @@ def test_object_multipart_upload(client: TestClient) -> None:
     assert body["size_bytes"] == 3
 
 
-def test_object_multipart_upload_accepts_browser_blob_meta(client: TestClient) -> None:
+def test_upload_accepts_blob_meta_part(client: TestClient) -> None:
     client.post("/api/workbenches", json={"title": "T", "slug": "t"})
     client.put("/api/workbenches/t/theme", json={"raw": VALID_THEME})
     files = {
         "meta": (
             "blob",
-            b'{"kind":"file","title":"browser-upload","drawer":"files"}',
+            '{"kind":"file","title":"browser-upload","drawer":"files"}',
             "application/json",
         ),
-        "file": ("browser.txt", b"from browser\n", "text/plain"),
+        "file": ("browser.bin", b"browser-bytes", "application/octet-stream"),
     }
+
     r = client.post("/api/workbenches/t/objects", files=files)
+
     assert r.status_code == 201, r.text
     body = r.json()
-    assert body["filename"] == "browser.txt"
-    assert body["size_bytes"] == 13
+    assert body["title"] == "browser-upload"
+    assert body["filename"] == "browser.bin"
+    assert body["size_bytes"] == len(b"browser-bytes")
+    content = client.get(f"/api/workbenches/t/objects/{body['id']}/content")
+    assert content.content == b"browser-bytes"
 
 
 def test_response_lifecycle(client: TestClient) -> None:
@@ -232,6 +237,30 @@ def test_render_md(client: TestClient) -> None:
     assert "<h1>Hello</h1>" in r.text
     assert "--wb-bg" in r.text
     assert "--wb-accent" in r.text
+
+
+@pytest.mark.parametrize(
+    ("kind", "content"),
+    [
+        ("html", b'<a href="/wb/t/o/target">Target</a>'),
+        ("md", b"[Target](/wb/t/o/target)"),
+    ],
+)
+def test_render_promotes_workbench_links_out_of_iframes(
+    client: TestClient, kind: str, content: bytes
+) -> None:
+    client.post("/api/workbenches", json={"title": "T", "slug": "t"})
+    obj = client.post(
+        "/api/workbenches/t/objects",
+        json={"kind": kind, "title": "Linked document"},
+    ).json()
+    client.put(f"/api/workbenches/t/objects/{obj['id']}/content", content=content)
+
+    rendered = client.get(f"/api/workbenches/t/objects/{obj['id']}/render")
+
+    assert rendered.status_code == 200
+    assert 'data-arctic-base="navigation"' in rendered.text
+    assert "window.top.location.assign(url.href)" in rendered.text
 
 
 def test_get_workbench_bumps_last_accessed_at(client: TestClient) -> None:

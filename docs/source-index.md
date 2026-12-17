@@ -6,7 +6,7 @@ It groups files by source directory and lists selected declared interfaces.
 
 The table gives line totals, declaration counts, and selected interface names.
 
-The index contains 149 implementation files.
+The index contains 150 implementation files.
 
 Python definition counts include module functions, classes, and their declared methods.
 
@@ -89,8 +89,9 @@ The interface column shows up to twelve definitions for each file.
 | --- | --- | --- | --- |
 | [arcticbase/backend/src/arctic_base/__init__.py](../arcticbase/backend/src/arctic_base/__init__.py#L1) | 1 | 0 | Module declarations or executable statements |
 | [arcticbase/backend/src/arctic_base/__main__.py](../arcticbase/backend/src/arctic_base/__main__.py#L1) | 24 | 1 | `main` |
-| [arcticbase/backend/src/arctic_base/api/__init__.py](../arcticbase/backend/src/arctic_base/api/__init__.py#L1) | 49 | 0 | Module declarations or executable statements |
+| [arcticbase/backend/src/arctic_base/api/__init__.py](../arcticbase/backend/src/arctic_base/api/__init__.py#L1) | 51 | 0 | Module declarations or executable statements |
 | [arcticbase/backend/src/arctic_base/api/agent.py](../arcticbase/backend/src/arctic_base/api/agent.py#L1) | 736 | 16 | `agent_landing`, `conventions`, `BootstrapBody`, `BootstrapChecklistItem`, `BootstrapResponse`, `_slugify`, `bootstrap`, `SelfTestStep`, `SelfTestResult`, `self_test`, `ActivityResponse`, `activity`; 4 additional definitions |
+| [arcticbase/backend/src/arctic_base/api/archive.py](../arcticbase/backend/src/arctic_base/api/archive.py#L1) | 187 | 12 | `ArchiveEntry`, `ArchiveManifest`, `ImportCandidate`, `ImportInspection`, `ImportReport`, `_parse_slugs`, `_spool_upload`, `_cleanup_tmpdir`, `manifest`, `export_all`, `inspect_archive`, `import_all` |
 | [arcticbase/backend/src/arctic_base/api/deps.py](../arcticbase/backend/src/arctic_base/api/deps.py#L1) | 10 | 1 | `get_storage` |
 | [arcticbase/backend/src/arctic_base/api/errors.py](../arcticbase/backend/src/arctic_base/api/errors.py#L1) | 41 | 2 | `_problem`, `install_error_handlers` |
 | [arcticbase/backend/src/arctic_base/api/objects.py](../arcticbase/backend/src/arctic_base/api/objects.py#L1) | 320 | 13 | `ObjectCreate`, `ObjectPatch`, `_read_meta_json`, `list_objects`, `create_object`, `get_object`, `ObjectReorderBody`, `reorder_objects`, `patch_object`, `delete_object`, `get_object_content`, `ContentPutResponse`; 1 additional definitions |
@@ -107,7 +108,7 @@ The interface column shows up to twelve definitions for each file.
 | [arcticbase/backend/src/arctic_base/api/refall_reports.py](../arcticbase/backend/src/arctic_base/api/refall_reports.py#L1) | 76 | 5 | `spec_index`, `spec_bundle`, `spec_file`, `report_template`, `current_report` |
 | [arcticbase/backend/src/arctic_base/api/refall_runtime.py](../arcticbase/backend/src/arctic_base/api/refall_runtime.py#L1) | 447 | 28 | `RuntimeEventReq`, `RuntimeArtifactReq`, `RuntimeManifestReq`, `RuntimeCheckpointReq`, `ResumePreflightReq`, `list_runtime_runs`, `put_runtime_manifest`, `get_runtime_manifest`, `put_runtime_checkpoint`, `get_runtime_checkpoints`, `runtime_resume_preflight`, `append_runtime_event`; 16 additional definitions |
 | [arcticbase/backend/src/arctic_base/api/refall_subjects.py](../arcticbase/backend/src/arctic_base/api/refall_subjects.py#L1) | 96 | 5 | `SubjectCreate`, `SubjectCreateResponse`, `MirrorResponse`, `create_subject`, `mirror_workbench` |
-| [arcticbase/backend/src/arctic_base/api/render.py](../arcticbase/backend/src/arctic_base/api/render.py#L1) | 262 | 5 | `_make_md`, `build_theme_style_block`, `build_bridge_script`, `_inject_into_html`, `render_object` |
+| [arcticbase/backend/src/arctic_base/api/render.py](../arcticbase/backend/src/arctic_base/api/render.py#L1) | 289 | 5 | `_make_md`, `build_theme_style_block`, `build_bridge_script`, `_inject_into_html`, `render_object` |
 | [arcticbase/backend/src/arctic_base/api/responses.py](../arcticbase/backend/src/arctic_base/api/responses.py#L1) | 124 | 6 | `ResponseAppend`, `list_responses`, `latest_response`, `latest_payload`, `export_responses`, `append_response` |
 | [arcticbase/backend/src/arctic_base/api/templates_data.py](../arcticbase/backend/src/arctic_base/api/templates_data.py#L1) | 617 | 3 | `TemplateMeta`, `list_templates`, `get_template` |
 | [arcticbase/backend/src/arctic_base/api/theme.py](../arcticbase/backend/src/arctic_base/api/theme.py#L1) | 136 | 8 | `ThemeRawBody`, `get_theme`, `get_theme_raw`, `put_theme`, `list_theme_assets`, `get_theme_asset`, `put_theme_asset`, `delete_theme_asset` |
@@ -134,23 +135,23 @@ The interface column shows up to twelve definitions for each file.
 | [arcticbase/backend/src/arctic_base/refall/subjects.py](../arcticbase/backend/src/arctic_base/refall/subjects.py#L1) | 193 | 6 | `SubjectBootstrap`, `slugify_subject`, `bootstrap_subject`, `_create_subject_layout`, `_create_or_update_workbench`, `_merge_tags` |
 | [arcticbase/backend/src/arctic_base/storage/__init__.py](../arcticbase/backend/src/arctic_base/storage/__init__.py#L1) | 53 | 25 | `Storage`, `Storage.list_workbenches`, `Storage.get_workbench`, `Storage.create_workbench`, `Storage.update_workbench`, `Storage.archive_workbench`, `Storage.restore_workbench`, `Storage.list_trash`, `Storage.get_theme`, `Storage.get_theme_raw`, `Storage.put_theme`, `Storage.list_theme_assets`; 13 additional definitions |
 | [arcticbase/backend/src/arctic_base/storage/errors.py](../arcticbase/backend/src/arctic_base/storage/errors.py#L1) | 23 | 6 | `StorageError`, `NotFound`, `AlreadyExists`, `StaleETag`, `StaleETag.__init__`, `InvalidTheme` |
-| [arcticbase/backend/src/arctic_base/storage/filesystem.py](../arcticbase/backend/src/arctic_base/storage/filesystem.py#L1) | 698 | 64 | `_utcnow`, `_hash`, `_slug_ok`, `_atomic_write`, `_dump_model`, `_flock`, `FilesystemStorage`, `FilesystemStorage.__init__`, `FilesystemStorage._wb_dir`, `FilesystemStorage._wb_lock`, `FilesystemStorage._wb_manifest`, `FilesystemStorage._theme_md`; 52 additional definitions |
+| [arcticbase/backend/src/arctic_base/storage/filesystem.py](../arcticbase/backend/src/arctic_base/storage/filesystem.py#L1) | 917 | 73 | `_safe_tar_parts`, `_extract_renamed`, `_utcnow`, `_hash`, `_slug_ok`, `_atomic_write`, `_dump_model`, `_flock`, `FilesystemStorage`, `FilesystemStorage.__init__`, `FilesystemStorage._wb_dir`, `FilesystemStorage._wb_lock`; 61 additional definitions |
 | [arcticbase/backend/src/arctic_base/theme.py](../arcticbase/backend/src/arctic_base/theme.py#L1) | 81 | 4 | `parse_theme_md`, `serialize_theme`, `_split`, `_validate_required` |
 
 ## arcticbase/frontend/src
 
 | File | Lines | Definitions | Selected interfaces |
 | --- | --- | --- | --- |
-| [arcticbase/frontend/src/App.svelte](../arcticbase/frontend/src/App.svelte#L1) | 192 | 2 | `loadEditor`, `loadThemeEditor` |
-| [arcticbase/frontend/src/lib/api.ts](../arcticbase/frontend/src/lib/api.ts#L1) | 679 | 2 | `HttpError`, `req` |
+| [arcticbase/frontend/src/App.svelte](../arcticbase/frontend/src/App.svelte#L1) | 206 | 2 | `loadEditor`, `loadThemeEditor` |
+| [arcticbase/frontend/src/lib/api.ts](../arcticbase/frontend/src/lib/api.ts#L1) | 742 | 3 | `HttpError`, `req`, `metadata` |
 | [arcticbase/frontend/src/lib/bridge.ts](../arcticbase/frontend/src/lib/bridge.ts#L1) | 133 | 4 | `isIncoming`, `isRemoteSub`, `poll`, `installBridge` |
 | [arcticbase/frontend/src/lib/chrome/Blueprints.svelte](../arcticbase/frontend/src/lib/chrome/Blueprints.svelte#L1) | 178 | 0 | Module declarations or executable statements |
-| [arcticbase/frontend/src/lib/chrome/Dashboard.svelte](../arcticbase/frontend/src/lib/chrome/Dashboard.svelte#L1) | 651 | 8 | `deriveStats`, `fmtBytes`, `fmtAgo`, `pad`, `rpad`, `load`, `create`, `buttonLabel` |
+| [arcticbase/frontend/src/lib/chrome/Dashboard.svelte](../arcticbase/frontend/src/lib/chrome/Dashboard.svelte#L1) | 688 | 10 | `deriveStats`, `fmtBytes`, `fmtAgo`, `pad`, `rpad`, `load`, `enrich`, `create`, `buttonLabel`, `stat` |
 | [arcticbase/frontend/src/lib/chrome/Editor.svelte](../arcticbase/frontend/src/lib/chrome/Editor.svelte#L1) | 197 | 7 | `lang`, `pickImage`, `handlePaste`, `handleDrop`, `uploadAndInsert`, `save`, `reload` |
 | [arcticbase/frontend/src/lib/chrome/FileBrowser.svelte](../arcticbase/frontend/src/lib/chrome/FileBrowser.svelte#L1) | 121 | 3 | `load`, `upload`, `fmt` |
-| [arcticbase/frontend/src/lib/chrome/ImageViewer.svelte](../arcticbase/frontend/src/lib/chrome/ImageViewer.svelte#L1) | 55 | 0 | Module declarations or executable statements |
+| [arcticbase/frontend/src/lib/chrome/ImageViewer.svelte](../arcticbase/frontend/src/lib/chrome/ImageViewer.svelte#L1) | 57 | 0 | Module declarations or executable statements |
 | [arcticbase/frontend/src/lib/chrome/ResponsesHistory.svelte](../arcticbase/frontend/src/lib/chrome/ResponsesHistory.svelte#L1) | 152 | 3 | `load`, `toggle`, `fmt` |
-| [arcticbase/frontend/src/lib/chrome/Settings.svelte](../arcticbase/frontend/src/lib/chrome/Settings.svelte#L1) | 945 | 24 | `load`, `loadActivity`, `openEdit`, `createSnapshot`, `restoreSnapshotPrompt`, `deleteSnapshotPrompt`, `runSelfTest`, `fmtBytes`, `addCustomField`, `removeCustomField`, `closeEdit`, `saveEdit`; 12 additional definitions |
+| [arcticbase/frontend/src/lib/chrome/Settings.svelte](../arcticbase/frontend/src/lib/chrome/Settings.svelte#L1) | 1251 | 33 | `load`, `loadActivity`, `openEdit`, `createSnapshot`, `restoreSnapshotPrompt`, `deleteSnapshotPrompt`, `runSelfTest`, `fmtBytes`, `checked`, `toggleExportSlug`, `selectAllExports`, `clearExportSelection`; 21 additional definitions |
 | [arcticbase/frontend/src/lib/chrome/StatusBar.svelte](../arcticbase/frontend/src/lib/chrome/StatusBar.svelte#L1) | 73 | 0 | Module declarations or executable statements |
 | [arcticbase/frontend/src/lib/chrome/TopNav.svelte](../arcticbase/frontend/src/lib/chrome/TopNav.svelte#L1) | 194 | 0 | Module declarations or executable statements |
 | [arcticbase/frontend/src/lib/mini-md.ts](../arcticbase/frontend/src/lib/mini-md.ts#L1) | 45 | 2 | `renderMiniMd`, `inline` |
@@ -158,12 +159,12 @@ The interface column shows up to twelve definitions for each file.
 | [arcticbase/frontend/src/lib/refall/WorkbenchOpsPanel.svelte](../arcticbase/frontend/src/lib/refall/WorkbenchOpsPanel.svelte#L1) | 1408 | 43 | `load`, `runCommand`, `runDoctor`, `runEstimate`, `generateContext`, `saveContext`, `saveScopeOverlay`, `saveThreatModel`, `requestThreatModel`, `projectRuntime`, `claimPending`, `finishPending`; 31 additional definitions |
 | [arcticbase/frontend/src/lib/router.ts](../arcticbase/frontend/src/lib/router.ts#L1) | 38 | 3 | `parse`, `navigate`, `match` |
 | [arcticbase/frontend/src/lib/theme.ts](../arcticbase/frontend/src/lib/theme.ts#L1) | 17 | 1 | `themeToCssVars` |
-| [arcticbase/frontend/src/lib/themed/HtmlViewer.svelte](../arcticbase/frontend/src/lib/themed/HtmlViewer.svelte#L1) | 49 | 0 | Module declarations or executable statements |
-| [arcticbase/frontend/src/lib/themed/MdViewer.svelte](../arcticbase/frontend/src/lib/themed/MdViewer.svelte#L1) | 45 | 0 | Module declarations or executable statements |
-| [arcticbase/frontend/src/lib/themed/RunbookViewer.svelte](../arcticbase/frontend/src/lib/themed/RunbookViewer.svelte#L1) | 385 | 9 | `load`, `persist`, `setStatus`, `setBlocker`, `addStep`, `removeStep`, `moveStep`, `statusGlyph`, `nextStatus` |
+| [arcticbase/frontend/src/lib/themed/HtmlViewer.svelte](../arcticbase/frontend/src/lib/themed/HtmlViewer.svelte#L1) | 37 | 0 | Module declarations or executable statements |
+| [arcticbase/frontend/src/lib/themed/MdViewer.svelte](../arcticbase/frontend/src/lib/themed/MdViewer.svelte#L1) | 33 | 0 | Module declarations or executable statements |
+| [arcticbase/frontend/src/lib/themed/RunbookViewer.svelte](../arcticbase/frontend/src/lib/themed/RunbookViewer.svelte#L1) | 382 | 9 | `load`, `persist`, `setStatus`, `setBlocker`, `addStep`, `removeStep`, `moveStep`, `statusGlyph`, `nextStatus` |
 | [arcticbase/frontend/src/lib/themed/ThemeEditor.svelte](../arcticbase/frontend/src/lib/themed/ThemeEditor.svelte#L1) | 151 | 1 | `save` |
 | [arcticbase/frontend/src/lib/themed/ThemeWrapper.svelte](../arcticbase/frontend/src/lib/themed/ThemeWrapper.svelte#L1) | 21 | 0 | Module declarations or executable statements |
-| [arcticbase/frontend/src/lib/themed/WorkbenchDashboard.svelte](../arcticbase/frontend/src/lib/themed/WorkbenchDashboard.svelte#L1) | 547 | 13 | `loadAll`, `reloadObjects`, `togglePin`, `toggleArchive`, `bannerSrc`, `clickObject`, `deleteObject`, `viewResponses`, `enableRefallFromWorkbench`, `setRefallSourcePath`, `moveWithinDrawer`, `persistOrder`; 1 additional definitions |
+| [arcticbase/frontend/src/lib/themed/WorkbenchDashboard.svelte](../arcticbase/frontend/src/lib/themed/WorkbenchDashboard.svelte#L1) | 551 | 13 | `loadAll`, `reloadObjects`, `togglePin`, `toggleArchive`, `bannerSrc`, `clickObject`, `deleteObject`, `viewResponses`, `enableRefallFromWorkbench`, `setRefallSourcePath`, `moveWithinDrawer`, `persistOrder`; 1 additional definitions |
 | [arcticbase/frontend/src/main.ts](../arcticbase/frontend/src/main.ts#L1) | 18 | 0 | Module declarations or executable statements |
 
 ## toolchain/bin

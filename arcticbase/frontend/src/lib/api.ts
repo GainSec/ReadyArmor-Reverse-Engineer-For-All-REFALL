@@ -20,6 +20,35 @@ export interface WorkbenchMeta {
   last_accessed_at: string | null;
 }
 
+export interface ArchiveEntry {
+  slug: string;
+  title: string;
+  content_bytes: number;
+  snapshot_bytes: number;
+}
+
+export interface ArchiveManifest {
+  workbenches: ArchiveEntry[];
+  total_content_bytes: number;
+  total_snapshot_bytes: number;
+}
+
+export interface ImportCandidate {
+  slug: string;
+  title: string;
+  exists: boolean;
+  selected_by_default: boolean;
+}
+
+export interface ImportInspection {
+  workbenches: ImportCandidate[];
+}
+
+export interface ImportReport {
+  imported: string[];
+  skipped: string[];
+}
+
 export type ObjectKind = "md" | "html" | "approval-html" | "image" | "qa-form" | "file" | "runbook";
 
 export interface ObjectMeta {
@@ -356,10 +385,20 @@ async function req<T>(method: string, url: string, init: RequestInit = {}): Prom
   return (await r.text()) as unknown as T;
 }
 
+// Share concurrent metadata reads, but always fetch fresh data after they settle.
+const metadataRequests = new Map<string, Promise<unknown>>();
+function metadata<T>(url: string): Promise<T> {
+  const existing = metadataRequests.get(url);
+  if (existing) return existing as Promise<T>;
+  const pending = req<T>("GET", url).finally(() => metadataRequests.delete(url));
+  metadataRequests.set(url, pending);
+  return pending;
+}
+
 export const api = {
   // workbenches
-  listWorkbenches: () => req<WorkbenchMeta[]>("GET", "/api/workbenches"),
-  getWorkbench: (slug: string) => req<WorkbenchMeta>("GET", `/api/workbenches/${slug}`),
+  listWorkbenches: (signal?: AbortSignal) => req<WorkbenchMeta[]>("GET", "/api/workbenches", { signal }),
+  getWorkbench: (slug: string) => metadata<WorkbenchMeta>(`/api/workbenches/${slug}`),
   createWorkbench: (body: { title: string; slug?: string; description?: string; tags?: string[]; url?: string; ip?: string; local_path?: string; }) =>
     req<WorkbenchMeta>("POST", "/api/workbenches", {
       headers: { "content-type": "application/json" },
@@ -372,6 +411,29 @@ export const api = {
     }),
   archiveWorkbench: (slug: string) =>
     req<{ archive: string }>("DELETE", `/api/workbenches/${slug}`),
+
+  // bulk archive / import
+  archiveManifest: () => req<ArchiveManifest>("GET", "/api/archive/manifest"),
+  bulkArchiveUrl: (slugs: string[], includeSnapshots: boolean, allSelected: boolean) => {
+    const p = new URLSearchParams();
+    if (!allSelected) p.set("slugs", slugs.join(","));
+    if (includeSnapshots) p.set("include_snapshots", "true");
+    const q = p.toString();
+    return `/api/archive${q ? `?${q}` : ""}`;
+  },
+  inspectArchive: (file: File) => {
+    const fd = new FormData();
+    fd.set("file", file);
+    return req<ImportInspection>("POST", "/api/archive/inspect", { body: fd });
+  },
+  importArchive: (file: File, slugs?: string[]) => {
+    const fd = new FormData();
+    fd.set("file", file);
+    const p = new URLSearchParams();
+    if (slugs) p.set("slugs", slugs.join(","));
+    const q = p.toString();
+    return req<ImportReport>("POST", `/api/archive/import${q ? `?${q}` : ""}`, { body: fd });
+  },
   listTrash: () =>
     req<{ archive: string }[]>("GET", "/api/workbenches/_trash/list"),
   restoreWorkbench: (archive: string) =>
@@ -611,7 +673,7 @@ export const api = {
     ),
 
   // theme
-  getTheme: (slug: string) => req<Theme>("GET", `/api/workbenches/${slug}/theme`),
+  getTheme: (slug: string) => metadata<Theme>(`/api/workbenches/${slug}/theme`),
   getThemeRaw: (slug: string) => req<string>("GET", `/api/workbenches/${slug}/theme/raw`),
   putTheme: (slug: string, raw: string) =>
     req<Theme>("PUT", `/api/workbenches/${slug}/theme`, {
@@ -620,10 +682,11 @@ export const api = {
     }),
 
   // objects
-  listObjects: (slug: string, opts?: { includeArchived?: boolean }) =>
+  listObjects: (slug: string, opts?: { includeArchived?: boolean; signal?: AbortSignal }) =>
     req<ObjectMeta[]>(
       "GET",
       `/api/workbenches/${slug}/objects${opts?.includeArchived ? "?include_archived=true" : ""}`,
+      { signal: opts?.signal },
     ),
   getObject: (slug: string, oid: string) =>
     req<ObjectMeta>("GET", `/api/workbenches/${slug}/objects/${oid}`),

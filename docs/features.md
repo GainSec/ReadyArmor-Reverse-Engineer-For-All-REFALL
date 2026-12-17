@@ -16,6 +16,21 @@ Capability requests and grants remain visible beside the research.
 
 Source: [WorkbenchOpsPanel](../arcticbase/frontend/src/lib/refall/WorkbenchOpsPanel.svelte).
 
+## Workbench loading and transfer
+
+The dashboard displays cards while it loads object counts and sizes in the background.
+A missing count appears as unavailable. Leaving the dashboard cancels pending requests.
+Links to other workbench documents in HTML and Markdown viewers open in the main window.
+
+In **Settings**, use **Bulk Transfer** to select workbenches for export.
+Snapshot history is optional. Preview the archive before importing it and select the workbenches to restore.
+If a name is already in use, the import creates a copy with a `-copy` suffix.
+
+An archive contains the selected workbench directories and any snapshots you included.
+Back up external subject directories, service configuration, and other data stored outside those directories separately.
+
+See the [archive API](api.md#workbench-archives) and [Settings component](../arcticbase/frontend/src/lib/chrome/Settings.svelte).
+
 ## Research ledger and Output projection
 
 The subject ledger records facts, leads, findings, validation, artifacts, decisions, and operational events.

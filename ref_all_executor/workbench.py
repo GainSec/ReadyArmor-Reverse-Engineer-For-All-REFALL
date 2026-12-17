@@ -19,8 +19,7 @@ def _urllib_transport(method, url, headers, body):
         return e.code, e.read()
     except urllib.error.URLError as e:
         # The workbench is the operator's own LAN service; an expired/invalid TLS cert should NOT block
-        # publishes. Fall back to an unverified context ONCE, with a loud warning. (Real fix: renew the
-        # Let's Encrypt wildcard *.gainpalfam.com on the box that terminates TLS.)
+        # publishes. Fall back to an unverified context ONCE, with a loud warning.
         if _UNVERIFIED is None and isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
             print(f"WARN workbench TLS cert invalid ({e.reason}); retrying UNVERIFIED (renew the cert).",
                   file=sys.stderr)

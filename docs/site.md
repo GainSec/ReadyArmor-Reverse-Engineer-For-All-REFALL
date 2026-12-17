@@ -9,6 +9,8 @@ The repository includes the generated HTML and `docs/.nojekyll` marker.
 
 Open [the technical atlas](index.html) in a browser.
 Use the left navigation to select a guide.
+Select a diagram step with the pointer or use Tab and Enter to highlight its incoming and outgoing connections.
+The caption lists each connection and any conditions on it.
 Use Search to find a feature, procedure, concept, or implementation symbol.
 Use Control in Depth to examine each layer's boundary, activation, decision scope, and code-path example.
 Select a source reference to read its code excerpt.
@@ -31,7 +33,11 @@ Use the browser print command to print the full technical edition.
 
 GitHub publishes the checked-in HTML from `docs/` when changes reach the selected branch.
 The `.nojekyll` marker selects the static publication.
-The HTML is already present; publishing does not require a local build.
+The generated HTML is already in the repository.
+
+For sites configured to use GitHub Actions, run **Publish documentation** on `main`.
+That workflow rebuilds the atlas and stages only `docs/index.html` and the static site marker.
+Both publication methods use the same HTML file.
 Read [GitHub's publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) for the repository controls.
 
 ## Update the atlas
@@ -52,7 +58,7 @@ It also creates `docs/.nojekyll` and preserves the hand-authored guides and asse
 The build uses the Python standard library.
 
 Commit the updated guides, profile, generated source index, HTML, and static-site marker.
-Push those changes to `main` to update the published site.
+Push those changes to `main`. For Actions deployments, run the workflow after the push.
 The builder test checks links, unique anchors, embedded assets, escaped source content, operating traces, and retained source files.
 
 ## Share one file

@@ -27,7 +27,7 @@ Run these commands from the repository directory.
 2. Do the backend tests.
 
    ```bash
-   uv run --project arcticbase/backend pytest arcticbase/backend/tests -q
+   PYTHONPATH="$PWD" arcticbase/backend/.venv/bin/python -m pytest arcticbase/backend/tests -q
    ```
 
 The repository tests cover coverage storage, work claims, executor clients, routing, submissions, reports, and lifecycle behavior.
@@ -38,8 +38,20 @@ Tests marked `live` require the external services named by the test.
 
 ```bash
 pnpm --dir arcticbase/frontend install --frozen-lockfile
+pnpm --dir arcticbase/frontend check
+pnpm --dir arcticbase/frontend test
 pnpm --dir arcticbase/frontend build
 ```
+
+The browser tests use Chrome and a local Vite server with synthetic API responses.
+For bundled Chromium, run `pnpm --dir arcticbase/frontend exec playwright install chromium` and set `PLAYWRIGHT_CHANNEL=chromium` for the test command.
+The atlas tests open the checked-in HTML at desktop and phone widths. Rebuild it first after editing the guides.
+
+## Workbench code
+
+The `arcticbase/` directory includes changes through [ArcticBase commit 5aad22a](https://github.com/GainSec/ArcticBase/commit/5aad22a144ec13e1419f9e8d389d5f25ef896be2).
+When updating it, merge upstream changes with the REFALL AB routes, settings, and dashboard components.
+Keep the product defaults and the workbench data directory separate from upstream examples.
 
 ## Source organization
 

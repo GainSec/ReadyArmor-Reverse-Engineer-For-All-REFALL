@@ -20,6 +20,15 @@ Operation commands require the corresponding enable settings.
 Enabled process launches through Start and Update also require a scoped capability grant.
 A refused authorization returns HTTP 403 before process release.
 
+## Workbench archives
+
+| Method | Route | Function |
+| --- | --- | --- |
+| GET | `/api/archive/manifest` | List workbenches with content and snapshot sizes. |
+| GET | `/api/archive` | Download a compressed archive. Use comma-separated `slugs` to limit the selection and `include_snapshots=true` to include history. |
+| POST | `/api/archive/inspect` | Preview the workbenches and name conflicts in a multipart `file` upload. |
+| POST | `/api/archive/import` | Import the multipart `file` upload. The optional `slugs` query selects which workbenches to copy. |
+
 ## Workbench state
 
 The following paths are relative to `/api/workbenches/{slug}`.
